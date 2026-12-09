@@ -1,0 +1,17 @@
+{
+  "name": "tabshield",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Chrome extension (Manifest V3): global tab limit and pop-up/tab-flood protection.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node tests/e2e/run-e2e.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/package.ps1",
+    "test:site": "node tests/manual/serve.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}

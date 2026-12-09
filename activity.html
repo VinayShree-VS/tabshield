@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity · TabShield</title>
+  <script src="ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="ui/theme.css">
+  <link rel="stylesheet" href="activity.css">
+</head>
+<body>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Activity log</h1>
+          <p>Every tab and window TabShield closed or kept, and why. Stored only on this computer.</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="export-csv"><i data-icon="download"></i>Export CSV</button>
+          <button class="btn btn-danger" id="clear"><i data-icon="trash"></i>Clear log</button>
+        </div>
+      </div>
+
+      <div id="error" class="error-box" hidden></div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="seg filters" id="filters" role="group" aria-label="Filter">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="tab">Tabs</button>
+            <button type="button" data-filter="window">Windows</button>
+            <button type="button" data-filter="limit">Tab limit</button>
+            <button type="button" data-filter="site">Sites</button>
+          </div>
+          <div class="search">
+            <input class="input" id="q" type="search" placeholder="Search address, site or reason" aria-label="Search the log">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th style="width:110px">Time</th><th style="width:150px">Action</th><th>Address</th><th style="width:130px">Opened by</th><th>Reason</th><th style="width:150px"></th></tr></thead>
+            <tbody id="rows"><tr><td colspan="6"><div class="skeleton" style="height:120px"></div></td></tr></tbody>
+          </table>
+        </div>
+        <div class="small muted count" id="count"></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="activity.js"></script>
+</body>
+</html>

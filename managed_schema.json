@@ -1,0 +1,263 @@
+{
+  "type": "object",
+  "properties": {
+    "settings": {
+      "title": "TabShield settings",
+      "description": "Settings fixed by the administrator. They win over the user's choices.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "tabLimit": {
+          "type": "integer"
+        },
+        "countPinnedTabs": {
+          "type": "boolean"
+        },
+        "countPopupWindows": {
+          "type": "boolean"
+        },
+        "protectActiveTab": {
+          "type": "boolean"
+        },
+        "enforceOnUserTabs": {
+          "type": "boolean"
+        },
+        "windowTabLimit": {
+          "type": "integer"
+        },
+        "warnBeforeLimit": {
+          "type": "boolean"
+        },
+        "limitAction": {
+          "type": "string"
+        },
+        "savedTabs": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "autoOpen": {
+              "type": "string"
+            }
+          }
+        },
+        "sleepTabs": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "minutes": {
+              "type": "integer"
+            }
+          }
+        },
+        "oldTabDays": {
+          "type": "integer"
+        },
+        "autoGroup": {
+          "type": "boolean"
+        },
+        "trackTime": {
+          "type": "boolean"
+        },
+        "siteTime": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "limits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string"
+                  },
+                  "minutes": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "blockCategories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowList": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "sites": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "quietHours": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            }
+          }
+        },
+        "focus": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "sites": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "days": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            }
+          }
+        },
+        "contextMenu": {
+          "type": "boolean"
+        },
+        "includeIncognito": {
+          "type": "boolean"
+        },
+        "syncSettings": {
+          "type": "boolean"
+        },
+        "weeklySummary": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string"
+        },
+        "windowProtection": {
+          "type": "boolean"
+        },
+        "tabProtection": {
+          "type": "boolean"
+        },
+        "redirectProtection": {
+          "type": "boolean"
+        },
+        "allowAuthPaymentWindows": {
+          "type": "boolean"
+        },
+        "autoRestrict": {
+          "type": "boolean"
+        },
+        "restrictMinutes": {
+          "type": "integer"
+        },
+        "tabUnderProtection": {
+          "type": "boolean"
+        },
+        "duplicateTabs": {
+          "type": "boolean"
+        },
+        "schedule": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "days": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            },
+            "tabLimit": {
+              "type": "integer"
+            }
+          }
+        },
+        "enhancedClickDetection": {
+          "type": "boolean"
+        },
+        "notifications": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "limitReached": {
+              "type": "boolean"
+            },
+            "blockedTab": {
+              "type": "boolean"
+            },
+            "blockedWindow": {
+              "type": "boolean"
+            },
+            "siteRestricted": {
+              "type": "boolean"
+            },
+            "protectionDisabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "log": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "fullUrls": {
+              "type": "boolean"
+            },
+            "maxEntries": {
+              "type": "integer"
+            }
+          }
+        },
+        "theme": {
+          "type": "string"
+        },
+        "startupGraceSeconds": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

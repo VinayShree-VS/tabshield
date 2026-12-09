@@ -1,0 +1,12 @@
+dist/
+node_modules/
+
+# Never commit the extension signing key or build output
+*.pem
+*.crx
+*.zip
+
+# Local / OS files
+.DS_Store
+Thumbs.db
+*.log

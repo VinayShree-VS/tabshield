@@ -1,0 +1,9 @@
+body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.blocked { max-width: 460px; width: 100%; text-align: center; padding: 34px 30px 28px; }
+.blocked .ic { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.blocked .ic.danger { background: var(--danger-soft); color: var(--danger); }
+.blocked .ic .icon { width: 28px; height: 28px; }
+.blocked h1 { font-size: 22px; margin-bottom: 6px; }
+.blocked .site { font-family: var(--mono); font-size: 14px; color: var(--text-2); margin-bottom: 10px; word-break: break-all; }
+.blocked .actions { justify-content: center; margin-top: 20px; }
+.blocked .ic.warn { background: var(--warn-soft); color: var(--warn); }

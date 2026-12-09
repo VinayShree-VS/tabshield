@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · TabShield</title>
+  <script src="ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="ui/theme.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Overview</h1>
+          <p>Live view of your tabs and what TabShield has blocked.</p>
+        </div>
+        <div class="row">
+          <span id="status"></span>
+          <label class="switch" title="Protection on/off"><input type="checkbox" id="enabled" aria-label="Protection on or off"><span class="track"></span></label>
+        </div>
+      </div>
+
+      <div id="welcome" class="card welcome" hidden>
+        <div class="row between">
+          <div>
+            <h2>TabShield is installed and active</h2>
+            <p class="muted">Default setup: <b>Balanced</b> mode with a global limit of <b>5 tabs</b> across all windows. Tabs you already had open are never closed.</p>
+          </div>
+          <button class="btn btn-ghost btn-icon" id="dismiss-welcome" aria-label="Dismiss"><i data-icon="x"></i></button>
+        </div>
+        <div class="row welcome-actions">
+          <a class="btn btn-primary" href="settings.html">Review settings</a>
+          <a class="btn" href="settings.html#rules">Add trusted websites</a>
+          <span class="small muted">Tip: pin the extension (puzzle icon → pin) to see the live tab count.</span>
+        </div>
+      </div>
+
+      <div id="error" class="error-box" hidden></div>
+
+      <section class="kpis" id="kpis">
+        <div class="card kpi"><div class="k">Current tabs</div><div class="v skeleton">0 / 0</div></div>
+        <div class="card kpi"><div class="k">Tabs blocked today</div><div class="v skeleton">0</div></div>
+        <div class="card kpi"><div class="k">Windows blocked today</div><div class="v skeleton">0</div></div>
+        <div class="card kpi"><div class="k">Limit hits today</div><div class="v skeleton">0</div></div>
+      </section>
+
+      <section class="card week" id="week-card">
+        <div class="row between head">
+          <div><div class="card-title">Last 7 days</div><div class="card-sub">Tabs and windows blocked per day</div></div>
+          <div class="small muted" id="week-total"></div>
+        </div>
+        <div class="chart" id="week-chart" role="img" aria-describedby="week-table-cap"></div>
+        <table class="sr-only" id="week-table"><caption id="week-table-cap">Blocked tabs and windows per day, last 7 days</caption><thead><tr><th>Day</th><th>Blocked</th></tr></thead><tbody></tbody></table>
+      </section>
+
+      <section class="grid">
+        <div class="stack">
+        <div class="card">
+          <div class="row between head"><div><div class="card-title">Recent activity</div><div class="card-sub">Latest tabs and windows TabShield acted on</div></div><a class="btn btn-sm" href="activity.html">View all</a></div>
+          <div id="recent"></div>
+        </div>
+
+        <div class="card" id="saved">
+          <div class="row between head">
+            <div><div class="card-title">Saved for later</div><div class="card-sub">Links closed by the tab limit, old tabs you closed, and links you saved from the right-click menu</div></div>
+            <button class="btn btn-sm btn-danger" id="saved-clear" hidden>Clear all</button>
+          </div>
+          <div id="saved-list"></div>
+        </div>
+
+        <div class="card" id="tab-care">
+          <div class="row between head">
+            <div><div class="card-title">Old tabs</div><div class="card-sub" id="old-sub">Tabs you haven't used for a while</div></div>
+            <div class="row">
+              <select class="select select-sm" id="old-days" aria-label="Not used for">
+                <option value="1">1+ day</option><option value="3">3+ days</option><option value="7">7+ days</option><option value="14">14+ days</option><option value="30">30+ days</option>
+              </select>
+              <button class="btn btn-sm btn-danger" id="old-close-all" hidden>Close all</button>
+            </div>
+          </div>
+          <div id="old-list"></div>
+          <div class="row between sleep-row">
+            <div class="small muted" id="sleep-status"></div>
+            <button class="btn btn-sm" id="sleep-now"><i data-icon="moon"></i>Sleep other tabs now</button>
+          </div>
+          <div class="row between sleep-row">
+            <div class="small muted" id="dup-status"></div>
+            <button class="btn btn-sm" id="close-dups"><i data-icon="duplicate"></i>Close duplicates now</button>
+          </div>
+          <div class="row between sleep-row" id="group-row">
+            <div class="small muted">Put tabs of the same site into named tab groups.</div>
+            <div class="row"><button class="btn btn-sm" id="group-now"><i data-icon="group"></i>Group by site</button><button class="btn btn-sm btn-ghost" id="ungroup-now">Ungroup all</button></div>
+          </div>
+        </div>
+
+        <div class="card" id="sessions">
+          <div class="row between head">
+            <div><div class="card-title">Sessions</div><div class="card-sub">Save all tabs of a window under a name and open them again later</div></div>
+          </div>
+          <form id="session-form" class="row session-form">
+            <input class="input grow" id="session-name" maxlength="40" placeholder="Name, e.g. Project X" autocomplete="off" aria-label="Session name">
+            <label class="check small"><input type="checkbox" id="session-close"> Close the tabs</label>
+            <button class="btn btn-primary btn-sm" type="submit"><i data-icon="folder"></i>Save this window</button>
+          </form>
+          <div id="session-list"></div>
+        </div>
+        </div>
+
+        <div class="stack">
+          <div class="card" id="time-card">
+            <div class="row between head"><div><div class="card-title">Time spent today</div><div class="card-sub" id="time-sub">Websites on screen in the window you are using</div></div><div class="time-total" id="time-total"></div></div>
+            <div id="time-list"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Protection</div>
+            <div id="protection" class="summary"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Windows</div>
+            <div class="card-sub">Tabs counted toward the limit, per window</div>
+            <div id="windows" class="windows"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Most blocked sources</div>
+            <div class="card-sub">Sites that opened the most blocked tabs (from the activity log)</div>
+            <div id="top"></div>
+          </div>
+          <div class="card" id="suggest-card" hidden>
+            <div class="card-title">Suggested blocks</div>
+            <div class="card-sub">Sites that unwanted tabs kept going to (3 or more times). Blocking stops them from loading anywhere.</div>
+            <div id="suggest"></div>
+            <button class="btn btn-sm btn-danger" id="block-all" style="margin-top:10px">Block all suggested</button>
+          </div>
+          <div class="card" id="restrictions-card" hidden>
+            <div class="card-title">Temporarily restricted</div>
+            <div id="restrictions"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

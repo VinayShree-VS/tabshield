@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "TabShield"
+  },
+  "extShortName": {
+    "message": "TabShield"
+  },
+  "extDescription": {
+    "message": "Global tab limit across all windows, plus protection from pop-up windows, tab floods and redirect tabs. Works fully offline."
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocked · TabShield</title>
+  <script src="ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="ui/theme.css">
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="blocked card">
+    <div class="ic" id="ic"><i data-icon="target"></i></div>
+    <h1 id="title">Focus time</h1>
+    <p class="site" id="site" data-no-i18n></p>
+    <p class="muted" id="message"></p>
+    <div class="row actions">
+      <button class="btn btn-primary" id="back">Go back</button>
+      <button class="btn" id="settings"><i data-icon="sliders"></i>Settings</button>
+    </div>
+  </main>
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>

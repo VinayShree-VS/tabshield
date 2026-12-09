@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TabShield</title>
+  <script src="ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="ui/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon32.png" alt="" class="logo">
+    <div class="grow">
+      <div class="title">TabShield</div>
+      <div id="status"><span class="pill skeleton">Loading</span></div>
+    </div>
+    <button class="btn btn-ghost btn-sm btn-icon" id="lock-btn" title="Settings are locked. Click to unlock." aria-label="Settings are locked. Click to unlock." hidden><i data-icon="lock"></i></button>
+    <label class="switch" title="Protection on/off">
+      <input type="checkbox" id="enabled" aria-label="Protection on or off">
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <main id="app" class="body">
+    <div id="error" class="error-box" hidden></div>
+
+    <section class="tab-search" role="search">
+      <input class="input" id="tab-search" type="search" placeholder="Search your open tabs" autocomplete="off" aria-label="Search your open tabs" aria-controls="tab-results">
+      <div id="tab-results" class="tab-results" role="listbox" aria-label="Matching tabs" hidden></div>
+    </section>
+
+    <div id="paused" class="banner warn" hidden>
+      <i data-icon="clock"></i>
+      <div class="grow"><b>Paused</b> <span class="small" id="paused-until"></span></div>
+      <button class="btn btn-sm" id="resume">Resume now</button>
+    </div>
+
+    <div id="focus" class="banner focus" hidden>
+      <i data-icon="target"></i>
+      <div class="grow"><b id="focus-name">Focus hours</b> <span class="small" id="focus-until"></span></div>
+      <button class="btn btn-sm" id="focus-stop" hidden>Stop</button>
+    </div>
+
+    <div id="undo" class="banner" hidden>
+      <i data-icon="undo"></i>
+      <div class="grow truncate"><span class="small muted">Last closed <span id="undo-ago"></span></span><div class="truncate undo-url" id="undo-url"></div></div>
+      <button class="btn btn-sm btn-primary" id="undo-btn">Reopen</button>
+    </div>
+
+    <section class="hero card" aria-live="polite">
+      <div class="row between">
+        <span class="label">Current tabs</span>
+        <span class="small muted" id="windows">— windows</span>
+      </div>
+      <div class="count"><span id="total">–</span><span class="of">/ <span id="limit">–</span></span></div>
+      <div class="progress" id="bar"><span style="width:0%"></span></div>
+      <div class="small muted hint" id="hint"></div>
+      <div class="row pause-row" id="pause-row">
+        <span class="small muted">Pause protection:</span>
+        <button class="chip chip-sm" data-pause="5">5 min</button>
+        <button class="chip chip-sm" data-pause="15">15 min</button>
+        <button class="chip chip-sm" data-pause="60">1 hour</button>
+      </div>
+    </section>
+
+    <section class="block quick" id="quick">
+      <div class="quick-row" id="focus-start-row">
+        <span class="small muted"><i data-icon="timer"></i> Focus now:</span>
+        <button class="chip chip-sm" data-focus-min="25">25 min</button>
+        <button class="chip chip-sm" data-focus-min="50">50 min</button>
+      </div>
+      <div class="quick-row">
+        <button class="btn btn-sm" id="save-window"><i data-icon="folder"></i>Save this window</button>
+        <button class="btn btn-sm" id="close-dups" hidden><i data-icon="duplicate"></i><span id="dups-label"></span></button>
+      </div>
+    </section>
+
+    <section class="block saved card" id="saved-card" hidden>
+      <div class="row between">
+        <span class="block-title"><i data-icon="bookmark"></i> <span id="saved-title">Saved for later</span></span>
+        <button class="btn btn-ghost btn-sm" id="saved-all">See all</button>
+      </div>
+      <div id="saved-list" class="saved-list"></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><div class="v" id="bt">–</div><div class="k">Tabs blocked today</div></div>
+      <div class="stat"><div class="v" id="bw">–</div><div class="k">Windows blocked today</div></div>
+      <div class="stat"><div class="v" id="mode-short">–</div><div class="k">Protection mode</div></div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Profile</div>
+      <div class="chips" id="profile-chips" role="group" aria-label="Profile"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Tab limit</div>
+      <div class="chips" id="limit-chips" role="group" aria-label="Tab limit"></div>
+      <form class="custom" id="custom-form">
+        <input class="input" id="custom" type="number" min="1" max="500" placeholder="Custom" aria-label="Custom tab limit">
+        <button class="btn btn-sm" type="submit">Set</button>
+      </form>
+      <label class="row own-row">
+        <span class="grow"><span class="own-name">Limit my own tabs too</span><span class="small muted own-desc" id="own-desc"></span></span>
+        <span class="switch"><input type="checkbox" id="own-tabs" aria-label="Limit my own tabs too"><span class="track"></span></span>
+      </label>
+    </section>
+
+    <section class="block">
+      <div class="block-title">Protection mode</div>
+      <div class="seg" id="mode" role="group" aria-label="Protection mode">
+        <button type="button" data-mode="strict">Strict</button>
+        <button type="button" data-mode="balanced">Balanced</button>
+        <button type="button" data-mode="relaxed">Relaxed</button>
+      </div>
+      <p class="small muted mode-summary" id="mode-summary"></p>
+    </section>
+
+    <section class="block site card" id="site-card" hidden>
+      <div class="row">
+        <i data-icon="globe"></i>
+        <div class="grow">
+          <div class="site-name truncate" id="site-name"></div>
+          <div class="small muted" id="site-status"></div>
+          <div class="small time-left" id="site-time" hidden></div>
+        </div>
+      </div>
+      <div class="site-actions" id="site-actions"></div>
+      <label class="row site-mode small" id="site-mode-row">
+        <span class="muted grow">Protection mode for this site</span>
+        <select class="select" id="site-mode" aria-label="Protection mode for this site">
+          <option value="">Global (default)</option>
+          <option value="strict">Strict</option>
+          <option value="balanced">Balanced</option>
+          <option value="relaxed">Relaxed</option>
+        </select>
+      </label>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <button class="btn btn-ghost btn-sm" id="open-dashboard"><i data-icon="grid"></i>Dashboard</button>
+    <button class="btn btn-ghost btn-sm" id="open-activity"><i data-icon="activity"></i>Activity</button>
+    <button class="btn btn-ghost btn-sm" id="open-settings"><i data-icon="sliders"></i>Settings</button>
+    <button class="btn btn-ghost btn-sm btn-icon" id="reset-stats" title="Reset statistics" aria-label="Reset statistics"><i data-icon="refresh"></i></button>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

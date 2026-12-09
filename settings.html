@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · TabShield</title>
+  <script src="ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="ui/theme.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Settings</h1>
+          <p>Changes are saved as soon as you make them.</p>
+        </div>
+        <nav class="jump small" aria-label="Sections">
+          <a href="#protection">Protection</a><a href="#profiles">Profiles</a><a href="#limit">Tab limit</a><a href="#websites">Website protection</a>
+          <a href="#rules">Website rules</a><a href="#exceptions">Exceptions</a><a href="#schedule">Schedule</a><a href="#focus">Focus hours</a><a href="#blocking">Block sites</a><a href="#time">Time limits</a><a href="#tabcare">Tab care</a><a href="#notifications">Notifications</a><a href="#privacy">Privacy</a><a href="#incognito">Private windows</a><a href="#backup">Backup &amp; sync</a><a href="#lock">Lock</a><a href="#shortcuts">Shortcuts</a><a href="#appearance">Appearance</a>
+        </nav>
+      </div>
+
+      <div id="error" class="error-box" hidden></div>
+      <div id="policy-box" class="notice accent policy-box" hidden><i data-icon="building"></i><span>Some settings are set by your administrator and can't be changed here. They are marked "Set by your administrator".</span></div>
+
+      <div class="sections">
+        <!-- Protection -->
+        <section class="card" id="protection">
+          <h2 class="sec-title"><i data-icon="shield"></i>Protection</h2>
+          <div class="setting">
+            <div class="text"><div class="name">Protection</div><div class="desc">Master switch. When off, nothing is closed or blocked.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="enabled" aria-label="Protection"><span class="track"></span></label>
+          </div>
+          <div class="modes" id="modes" role="radiogroup" aria-label="Protection mode">
+            <button type="button" class="mode" data-mode="strict" role="radio">
+              <span class="mode-head"><i data-icon="lock"></i>Strict</span>
+              <span class="desc">Closes every new window a website opens, and tabs it opens on other sites, unless you allow the site. Best for streaming and download sites.</span>
+            </button>
+            <button type="button" class="mode" data-mode="balanced" role="radio">
+              <span class="mode-head"><i data-icon="shieldCheck"></i>Balanced <span class="pill pill-accent">Default</span></span>
+              <span class="desc">Closes cross-site pop-up windows, tab floods and redirect chains. Normal links and same-site pop-ups are allowed.</span>
+            </button>
+            <button type="button" class="mode" data-mode="relaxed" role="radio">
+              <span class="mode-head"><i data-icon="zap"></i>Relaxed</span>
+              <span class="desc">Allows new windows. Only the global tab limit, per-site allowances and your block list apply.</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Profiles -->
+        <section class="card" id="profiles">
+          <h2 class="sec-title"><i data-icon="user"></i>Profiles</h2>
+          <p class="muted sec-desc">A profile switches several settings at once: tab limit, tabs per window, protection mode, "limit my own tabs", focus hours and sleeping tabs. Switch profiles here or in the toolbar pop-up.</p>
+          <div id="profile-list" class="profile-list"></div>
+          <form id="profile-form" class="row profile-form">
+            <input class="input" id="profile-name" maxlength="30" placeholder="Profile name, e.g. Evening" aria-label="Profile name" required>
+            <button class="btn" type="submit"><i data-icon="plus"></i>Save current settings as a profile</button>
+          </form>
+        </section>
+
+        <!-- Tab limit -->
+        <section class="card" id="limit">
+          <h2 class="sec-title"><i data-icon="tabs"></i>Global tab limit</h2>
+          <p class="muted sec-desc">Counts tabs across <b>all</b> Chrome windows. When the limit is full, new tabs opened by websites are closed — newest first. Tabs you already have are never closed, even if you lower the limit.</p>
+          <div class="limit-row">
+            <div class="chips" id="limit-chips" role="group" aria-label="Tab limit"></div>
+            <form id="custom-form" class="row">
+              <input class="input" id="custom" type="number" min="1" max="500" placeholder="Custom (1–500)" aria-label="Custom tab limit">
+              <button class="btn" type="submit">Set</button>
+            </form>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Tabs per window</div><div class="desc">Also limit how many tabs one window may have. The global limit above still applies to all windows together.</div></div>
+            <select class="select" data-setting="windowTabLimit" data-type="number" aria-label="Tabs per window">
+              <option value="0">No limit</option><option value="3">3 tabs</option><option value="5">5 tabs</option><option value="8">8 tabs</option><option value="10">10 tabs</option><option value="15">15 tabs</option><option value="20">20 tabs</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">When the limit is full</div><div class="desc">Close the new tab (the default), or keep it and close the tab you haven't used for the longest time instead. That tab's link is kept in "Saved for later". Pinned tabs, tabs playing sound and the tab you are using are never chosen.</div></div>
+            <select class="select" data-setting="limitAction" aria-label="When the limit is full">
+              <option value="block">Close the new tab</option><option value="oldest">Close my oldest tab instead</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Warn before the limit</div><div class="desc">The toolbar badge turns orange when one tab is left and red when the limit is full.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="warnBeforeLimit" aria-label="Warn before the limit"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Save links the limit closes</div><div class="desc">A link closed by the tab limit is kept in "Saved for later" (pop-up and Overview), so you never lose it. A flood from one site saves only its first link.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="savedTabs.enabled" aria-label="Save links the limit closes"><span class="track"></span></label>
+          </div>
+          <div class="setting" id="auto-open-row">
+            <div class="text"><div class="name">When you close a tab</div><div class="desc">If a saved link is waiting and there is room again: ask with a notification, open it in the background, or do nothing.</div></div>
+            <select class="select" data-setting="savedTabs.autoOpen" aria-label="When you close a tab">
+              <option value="ask">Ask me</option><option value="auto">Open it automatically</option><option value="off">Do nothing</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Pinned tabs <span class="pill"><i data-icon="lock"></i>Always protected</span></div><div class="desc">Pinned tabs are never closed automatically. Choose whether they use up the limit.</div></div>
+            <label class="row small">Count toward limit
+              <span class="switch"><input type="checkbox" data-setting="countPinnedTabs" aria-label="Count pinned tabs toward the limit"><span class="track"></span></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Active tab protection</div><div class="desc">Never close the tab you are using. A tab a website pushed to the front less than 5 seconds ago is not "your" tab and can still be closed.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="protectActiveTab" aria-label="Active tab protection"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Also limit tabs I open myself</div><div class="desc">Off: tabs you open (Ctrl+T, bookmarks, typed addresses, other apps) are kept even over the limit, and you get a notice. On: they are closed too.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="enforceOnUserTabs" aria-label="Also limit tabs I open myself"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Count pop-up windows</div><div class="desc">Tabs in pop-up windows opened by websites count toward the limit, so sites can't get around it with pop-ups.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="countPopupWindows" aria-label="Count pop-up windows"><span class="track"></span></label>
+          </div>
+        </section>
+
+        <!-- Website protection -->
+        <section class="card" id="websites">
+          <h2 class="sec-title"><i data-icon="window"></i>Website protection</h2>
+          <div class="setting">
+            <div class="text"><div class="name">New window protection</div><div class="desc">Check windows that websites open (Strict: close them; Balanced: close cross-site pop-ups).</div></div>
+            <label class="switch"><input type="checkbox" data-setting="windowProtection" aria-label="New window protection"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">New tab protection</div><div class="desc">Detect tab floods from one site and, in Strict mode, close tabs a website opens on other sites.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="tabProtection" aria-label="New tab protection"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Redirect protection</div><div class="desc">Close a new tab that bounces through a chain of redirects to other sites within seconds (typical of ad tabs).</div></div>
+            <label class="switch"><input type="checkbox" data-setting="redirectProtection" aria-label="Redirect protection"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Tab-under protection</div><div class="desc">Some sites open your video in a new tab and redirect the tab you were on to an ad. When a page sends itself to another site within 2.5 seconds of opening a new tab, your tab is taken back to where you were.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="tabUnderProtection" aria-label="Tab-under protection"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Switch to already-open pages</div><div class="desc">If a website opens a page you already have open, close the copy and switch to your existing tab. Saves a slot under your tab limit.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="duplicateTabs" aria-label="Switch to already-open pages"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Allow sign-in and payment windows</div><div class="desc">Always allow windows to well-known providers (Google, Microsoft, Apple, PayPal, Stripe, Razorpay, Paytm…). Bank verification pages vary — trust your bank in Website rules.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="allowAuthPaymentWindows" aria-label="Allow sign-in and payment windows"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Restrict sites that flood tabs</div><div class="desc">After a flood, close anything that site opens on other sites for a while.</div></div>
+            <div class="row">
+              <select class="select" data-setting="restrictMinutes" data-type="number" aria-label="Restriction length">
+                <option value="5">5 min</option><option value="10">10 min</option><option value="30">30 min</option><option value="60">1 hour</option><option value="240">4 hours</option>
+              </select>
+              <label class="switch"><input type="checkbox" data-setting="autoRestrict" aria-label="Restrict sites that flood tabs"><span class="track"></span></label>
+            </div>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Enhanced link detection <span class="pill" id="enh-pill">Off</span></div>
+              <div class="desc">Without page access, Chrome reports your Ctrl+click, middle-click or Shift+click on a link exactly like a website opening a tab. Grant access and a tiny script tells TabShield when <i>you</i> opened a link, so Strict mode never closes it. It reads only the link you click. Pages already open need a reload.</div></div>
+            <div class="row"><button class="btn" id="enh-btn">Enable</button></div>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Chrome's built-in pop-up blocker</div><div class="desc">Chrome already blocks pop-ups that open without a click. TabShield handles the ones that slip through on a click. Keep Chrome's blocker on.</div></div>
+            <button class="btn" id="open-popups"><i data-icon="external"></i>Open Chrome setting</button>
+          </div>
+        </section>
+
+        <!-- Rules -->
+        <section class="card" id="rules">
+          <h2 class="sec-title"><i data-icon="globe"></i>Website rules</h2>
+          <p class="muted sec-desc">
+            <b>Trusted</b> sites skip the suspicious-activity checks for the tabs/windows they open. <b>Custom</b> sites get their own protection mode (e.g. Strict on a streaming site while everything else is Balanced) and/or a cap on how many tabs they may have open at once. <b>Blocked</b> sites can't load, and anything they open is closed.
+            Matching is by domain, never by text: a rule for <span class="mono">example.com</span> covers <span class="mono">example.com</span> and, with "subdomains" ticked, <span class="mono">www.example.com</span> and <span class="mono">a.b.example.com</span> — but never <span class="mono">badexample.com</span>. The most specific rule wins.
+          </p>
+          <div id="rule-editing" class="notice accent rule-editing" hidden><i data-icon="sliders"></i><span id="rule-editing-text"></span></div>
+          <form id="rule-form" class="rule-form">
+            <div class="field grow"><label for="r-domain">Domain</label><input class="input" id="r-domain" placeholder="example.com" autocomplete="off" required></div>
+            <div class="field"><label for="r-kind">Type</label>
+              <select class="select" id="r-kind"><option value="trusted">Trusted</option><option value="limited">Custom</option><option value="blocked">Blocked</option></select></div>
+            <div class="field" id="r-mode-field"><label for="r-mode">Mode for this site</label>
+              <select class="select" id="r-mode"><option value="">Global</option><option value="strict">Strict</option><option value="balanced">Balanced</option><option value="relaxed">Relaxed</option></select></div>
+            <div class="field"><label for="r-duration">Duration</label>
+              <select class="select" id="r-duration"><option value="">Always</option><option value="60">1 hour</option><option value="1440">24 hours</option><option value="10080">7 days</option></select></div>
+            <div class="field" id="r-max-field"><label for="r-max">Max open tabs</label><input class="input" id="r-max" type="number" min="0" max="100" placeholder="No cap" style="width:110px"></div>
+            <div class="field" id="r-rate-field"><label for="r-rate">Max new tabs per hour</label><input class="input" id="r-rate" type="number" min="1" max="500" placeholder="No cap" style="width:130px"></div>
+            <div class="rule-checks">
+              <label><input type="checkbox" id="r-sub" checked> Include subdomains</label>
+              <label class="trusted-only"><input type="checkbox" id="r-tabs" checked> May open tabs</label>
+              <label class="trusted-only"><input type="checkbox" id="r-windows" checked> May open windows</label>
+              <label class="trusted-only"><input type="checkbox" id="r-bypass"> Ignore global limit</label>
+            </div>
+            <div class="row rule-buttons">
+              <button class="btn btn-primary" type="submit" id="rule-submit"><i data-icon="plus"></i>Add rule</button>
+              <button class="btn" type="button" id="rule-cancel" hidden>Cancel</button>
+            </div>
+          </form>
+          <div class="table-wrap"><table class="table">
+            <thead><tr><th>Domain</th><th>Type</th><th>Permissions</th><th>Expires</th><th></th></tr></thead>
+            <tbody id="rules-body"></tbody>
+          </table></div>
+        </section>
+
+        <!-- Exceptions -->
+        <section class="card" id="exceptions">
+          <h2 class="sec-title"><i data-icon="clock"></i>Temporary exceptions &amp; restrictions</h2>
+          <p class="muted sec-desc">Temporary rules and automatic restrictions expire on their own.</p>
+          <div id="exceptions-list"></div>
+        </section>
+
+        <!-- Schedule -->
+        <section class="card" id="schedule">
+          <h2 class="sec-title"><i data-icon="calendar"></i>Tab-limit schedule</h2>
+          <p class="muted sec-desc">Use a different tab limit at certain times, for example a strict 5 tabs during work hours and your normal limit in the evening. An end time earlier than the start time runs overnight; equal times mean the whole day.</p>
+          <div class="setting">
+            <div class="text"><div class="name">Use a schedule <span class="pill" id="sched-pill">Inactive</span></div><div class="desc" id="sched-desc"></div></div>
+            <label class="switch"><input type="checkbox" data-setting="schedule.enabled" aria-label="Use a schedule"><span class="track"></span></label>
+          </div>
+          <div class="sched-grid" id="sched-fields">
+            <div class="field"><label>Days</label><div class="chips" id="sched-days" role="group" aria-label="Days"></div></div>
+            <div class="field"><label for="sched-start">From</label><input class="input" type="time" id="sched-start" data-setting="schedule.start"></div>
+            <div class="field"><label for="sched-end">Until</label><input class="input" type="time" id="sched-end" data-setting="schedule.end"></div>
+            <div class="field"><label for="sched-limit">Tab limit then</label>
+              <select class="select" id="sched-limit" data-setting="schedule.tabLimit" data-type="number">
+                <option value="3">3 tabs</option><option value="5">5 tabs</option><option value="10">10 tabs</option><option value="15">15 tabs</option><option value="20">20 tabs</option><option value="0">Unlimited</option>
+              </select></div>
+          </div>
+        </section>
+
+        <!-- Focus hours -->
+        <section class="card" id="focus">
+          <h2 class="sec-title"><i data-icon="target"></i>Focus hours</h2>
+          <p class="muted sec-desc">Block distracting sites only at certain times, for example YouTube and social media on weekdays 09:00–17:00. Blocked pages show a short "Focus time" page instead. Tabs already open stay open until you reload them. Pausing protection also pauses focus hours.</p>
+          <div class="setting">
+            <div class="text"><div class="name">Use focus hours <span class="pill" id="focus-pill">Inactive</span></div><div class="desc" id="focus-desc"></div></div>
+            <label class="switch"><input type="checkbox" data-setting="focus.enabled" aria-label="Use focus hours"><span class="track"></span></label>
+          </div>
+          <div class="sched-grid" id="focus-fields">
+            <div class="field"><label>Days</label><div class="chips" id="focus-days" role="group" aria-label="Days"></div></div>
+            <div class="field"><label for="focus-start">From</label><input class="input" type="time" id="focus-start" data-setting="focus.start"></div>
+            <div class="field"><label for="focus-end">Until</label><input class="input" type="time" id="focus-end" data-setting="focus.end"></div>
+          </div>
+          <form id="focus-form" class="row focus-form">
+            <input class="input grow" id="focus-site" placeholder="Add a site, e.g. youtube.com" autocomplete="off" aria-label="Site to block during focus hours">
+            <button class="btn" type="submit"><i data-icon="plus"></i>Add</button>
+          </form>
+          <div class="chips focus-sites" id="focus-sites"></div>
+          <div class="small muted focus-suggest" id="focus-suggest"></div>
+        </section>
+
+        <!-- Block sites: categories + allow-list -->
+        <section class="card" id="blocking">
+          <h2 class="sec-title"><i data-icon="ban"></i>Block sites</h2>
+          <p class="muted sec-desc">Block whole groups of sites at any time. The lists are built in, so nothing is downloaded and nothing about your browsing leaves this computer. To block a single site, add a "Blocked" rule under Website rules.</p>
+          <div class="cat-grid" id="cat-grid" role="group" aria-label="Categories to block"></div>
+          <div class="setting allow-setting">
+            <div class="text"><div class="name">Allow-list mode <span class="pill" id="allow-pill">Off</span></div><div class="desc">Only the sites below can be opened; every other website is blocked. Useful for a young child or during an exam. Sites you blocked stay blocked even if they are on this list.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="allowList.enabled" aria-label="Allow-list mode"><span class="track"></span></label>
+          </div>
+          <form id="allow-form" class="row focus-form">
+            <input class="input grow" id="allow-site" placeholder="Add an allowed site, e.g. wikipedia.org" autocomplete="off" aria-label="Allowed site">
+            <button class="btn" type="submit"><i data-icon="plus"></i>Add</button>
+          </form>
+          <div class="chips focus-sites" id="allow-sites"></div>
+        </section>
+
+        <!-- Time on websites -->
+        <section class="card" id="time">
+          <h2 class="sec-title"><i data-icon="hourglass"></i>Time on websites</h2>
+          <p class="muted sec-desc">Counts the time a website is on screen in the window you are using — not while you are away from the computer, unless it is playing sound. Only site names and minutes are kept, on this computer, for 14 days. Private windows are never counted.</p>
+          <div class="setting">
+            <div class="text"><div class="name">Track time spent</div><div class="desc">Shows your top sites on the Overview page and in the weekly summary.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="trackTime" aria-label="Track time spent"><span class="track"></span></label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Daily time limits <span class="pill" id="time-pill">Off</span></div><div class="desc">When a site's time for today is used up, it is blocked until midnight. You get a notice 5 minutes before.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="siteTime.enabled" aria-label="Daily time limits"><span class="track"></span></label>
+          </div>
+          <form id="time-form" class="row focus-form time-form">
+            <input class="input grow" id="time-site" placeholder="Site, e.g. youtube.com" autocomplete="off" aria-label="Site to limit">
+            <select class="select" id="time-min" aria-label="Minutes a day">
+              <option value="15">15 min a day</option><option value="30" selected>30 min a day</option><option value="45">45 min a day</option><option value="60">1 hour a day</option><option value="90">1.5 hours a day</option><option value="120">2 hours a day</option><option value="180">3 hours a day</option>
+            </select>
+            <button class="btn" type="submit"><i data-icon="plus"></i>Add</button>
+          </form>
+          <div class="time-limits" id="time-limits"></div>
+          <div class="row time-actions"><button class="btn btn-sm" id="time-reset"><i data-icon="refresh"></i>Reset today's time</button></div>
+        </section>
+
+        <!-- Tab care -->
+        <section class="card" id="tabcare">
+          <h2 class="sec-title"><i data-icon="moon"></i>Tab care</h2>
+          <div class="setting">
+            <div class="text"><div class="name">Sleep idle tabs</div><div class="desc">Unload tabs you haven't used for a while to free memory. They stay in the tab bar and reload when you click them. Never the tab you are using, pinned tabs or tabs playing sound.</div></div>
+            <div class="row">
+              <select class="select" data-setting="sleepTabs.minutes" data-type="number" aria-label="Sleep after">
+                <option value="15">after 15 min</option><option value="30">after 30 min</option><option value="60">after 1 hour</option><option value="120">after 2 hours</option><option value="240">after 4 hours</option>
+              </select>
+              <label class="switch"><input type="checkbox" data-setting="sleepTabs.enabled" aria-label="Sleep idle tabs"><span class="track"></span></label>
+            </div>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Old tabs</div><div class="desc">Overview lists tabs you haven't used for this long, so you can close them. Their links are kept in "Saved for later". Based on Chrome's "last used" time.</div></div>
+            <select class="select" data-setting="oldTabDays" data-type="number" aria-label="Old tabs after">
+              <option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Group tabs by site automatically</div><div class="desc">When a window has 2 or more tabs from the same site, they go into a tab group named after the site. Pinned tabs and tabs already in a group are left alone. You can also group or ungroup from the Overview page.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="autoGroup" aria-label="Group tabs by site automatically"><span class="track"></span></label>
+          </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="card" id="notifications">
+          <h2 class="sec-title"><i data-icon="bell"></i>Notifications</h2>
+          <p class="muted sec-desc">Repeated events are grouped into a single notification ("Blocked 7 tabs from …").</p>
+          <div class="setting"><div class="text"><div class="name">Show notifications</div></div><label class="switch"><input type="checkbox" data-setting="notifications.enabled" aria-label="Show notifications"><span class="track"></span></label></div>
+          <div class="sub-settings">
+            <label class="check"><input type="checkbox" data-setting="notifications.limitReached"> Tab limit reached</label>
+            <label class="check"><input type="checkbox" data-setting="notifications.blockedTab"> New tab blocked</label>
+            <label class="check"><input type="checkbox" data-setting="notifications.blockedWindow"> Suspicious window closed</label>
+            <label class="check"><input type="checkbox" data-setting="notifications.siteRestricted"> Website temporarily restricted</label>
+            <label class="check"><input type="checkbox" data-setting="notifications.protectionDisabled"> Protection turned off</label>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Quiet hours <span class="pill" id="quiet-pill">Off</span></div><div class="desc">No pop-up notifications at these times, every day (for example at night or in meetings). Everything is still recorded in the activity log.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="quietHours.enabled" aria-label="Quiet hours"><span class="track"></span></label>
+          </div>
+          <div class="sched-grid quiet-grid" id="quiet-fields">
+            <div class="field"><label for="quiet-start">From</label><input class="input" type="time" id="quiet-start" data-setting="quietHours.start"></div>
+            <div class="field"><label for="quiet-end">Until</label><input class="input" type="time" id="quiet-end" data-setting="quietHours.end"></div>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Weekly summary</div><div class="desc">Every Monday: how many tabs and windows were blocked, compared with the week before, the worst site, and how many old tabs you have.</div></div>
+            <div class="row"><button class="btn btn-sm" id="weekly-now">Show it now</button>
+            <label class="switch"><input type="checkbox" data-setting="weeklySummary" aria-label="Weekly summary"><span class="track"></span></label></div>
+          </div>
+        </section>
+
+        <!-- Privacy -->
+        <section class="card" id="privacy">
+          <h2 class="sec-title"><i data-icon="lock"></i>Privacy &amp; activity log</h2>
+          <p class="muted sec-desc">TabShield has no server. Settings, rules, statistics and the activity log are stored only in this Chrome profile (<span class="mono">chrome.storage.local</span>) and are never uploaded. Removing the extension deletes them.</p>
+          <div class="setting"><div class="text"><div class="name">Keep an activity log</div><div class="desc">Up to the newest 500 events.</div></div><label class="switch"><input type="checkbox" data-setting="log.enabled" aria-label="Keep an activity log"><span class="track"></span></label></div>
+          <div class="setting"><div class="text"><div class="name">Record full addresses</div><div class="desc">Off: only the site name (e.g. example.com) is stored, not the full address.</div></div><label class="switch"><input type="checkbox" data-setting="log.fullUrls" aria-label="Record full addresses"><span class="track"></span></label></div>
+        </section>
+
+        <!-- Private windows -->
+        <section class="card" id="incognito">
+          <h2 class="sec-title"><i data-icon="incognito"></i>Private (incognito) windows</h2>
+          <p class="muted sec-desc">Chrome runs extensions in incognito windows only if you allow it on the extension's details page. Addresses from private windows are never written to the activity log or saved for later.</p>
+          <div class="setting">
+            <div class="text"><div class="name">Allowed in incognito <span class="pill" id="incog-pill">No</span></div><div class="desc" id="incog-desc"></div></div>
+            <button class="btn" id="open-details"><i data-icon="external"></i>Open extension details</button>
+          </div>
+          <div class="setting">
+            <div class="text"><div class="name">Guard private windows too</div><div class="desc">Count incognito tabs toward the limit and protect them like normal windows. Off: TabShield ignores private windows.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="includeIncognito" aria-label="Guard private windows too"><span class="track"></span></label>
+          </div>
+        </section>
+
+        <!-- Backup -->
+        <section class="card" id="backup">
+          <h2 class="sec-title"><i data-icon="download"></i>Backup &amp; move to another computer</h2>
+          <p class="muted sec-desc">Save your settings and website rules to a file, then import it in Chrome on another computer or after reinstalling. Statistics and the activity log are not included.</p>
+          <div class="row" style="flex-wrap:wrap">
+            <button class="btn btn-primary" id="export"><i data-icon="download"></i>Export to file</button>
+            <label class="btn" for="import-file"><i data-icon="upload"></i>Import from file…</label>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+            <label class="check small"><input type="checkbox" id="import-replace"> Replace my current rules (otherwise merge)</label>
+          </div>
+          <div class="setting sync-setting">
+            <div class="text"><div class="name"><i data-icon="cloud"></i> Sync across computers <span class="pill" id="sync-pill">Off</span></div>
+              <div class="desc">Keeps settings, website rules and profiles the same on every computer where you use Chrome with the same Google account and Chrome sync is on. When you turn it on, settings already synced from another computer are used here and website rules are merged. Statistics, the log, saved links and the PIN stay on this computer. Uses Google's Chrome sync, not a TabShield server.</div>
+              <div class="small muted" id="sync-status"></div></div>
+            <div class="row"><button class="btn btn-sm" id="sync-now">Sync now</button>
+            <label class="switch"><input type="checkbox" data-setting="syncSettings" aria-label="Sync across computers"><span class="track"></span></label></div>
+          </div>
+        </section>
+
+        <!-- Lock -->
+        <section class="card" id="lock">
+          <h2 class="sec-title"><i data-icon="key"></i>Settings lock</h2>
+          <p class="muted sec-desc">Protect settings with a PIN, for example on a child's computer. While locked, settings, website rules, pause, profiles and "allow" buttons need the PIN; an unlock lasts 10 minutes. Note: someone who can open chrome://extensions can still remove the extension — ask your administrator for a policy if you need that blocked. When you set a PIN you get a recovery code — keep it somewhere safe. If you forget the PIN, "Forgot PIN?" in the PIN box takes the code and removes the PIN.</p>
+          <div class="setting">
+            <div class="text"><div class="name">PIN <span class="pill" id="lock-pill">Not set</span></div><div class="desc" id="lock-desc"></div></div>
+            <div class="row" id="lock-actions"></div>
+          </div>
+        </section>
+
+        <!-- Shortcuts -->
+        <section class="card" id="shortcuts">
+          <h2 class="sec-title"><i data-icon="keyboard"></i>Keyboard shortcuts &amp; right-click menu</h2>
+          <div class="setting">
+            <div class="text"><div class="name">Right-click menu</div><div class="desc">Adds "Open link in new tab (ignore tab limit)" and "Save link for later" to links, and "Trust this site for 1 hour" and "Block this site" to pages.</div></div>
+            <label class="switch"><input type="checkbox" data-setting="contextMenu" aria-label="Right-click menu"><span class="track"></span></label>
+          </div>
+          <p class="muted sec-desc">Change them at <span class="mono">chrome://extensions/shortcuts</span>. A shortcut that conflicts with another extension shows as "Not set".</p>
+          <div id="shortcut-list" class="shortcut-list"></div>
+          <button class="btn" id="open-shortcuts" style="margin-top:12px"><i data-icon="external"></i>Change shortcuts</button>
+        </section>
+
+        <!-- Appearance + reset -->
+        <section class="card" id="appearance">
+          <h2 class="sec-title"><i data-icon="sun"></i>Appearance</h2>
+          <div class="seg theme-seg" id="theme" role="group" aria-label="Theme">
+            <button type="button" data-theme-choice="system"><i data-icon="monitor"></i> System</button>
+            <button type="button" data-theme-choice="light"><i data-icon="sun"></i> Light</button>
+            <button type="button" data-theme-choice="dark"><i data-icon="moon"></i> Dark</button>
+          </div>
+          <div class="setting" style="margin-top:14px">
+            <div class="text"><div class="name"><i data-icon="language"></i> Language</div><div class="desc">"Automatic" follows Chrome's language.</div></div>
+            <select class="select" data-setting="language" aria-label="Language">
+              <option value="auto">Automatic</option><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="card danger-zone">
+          <div class="row between">
+            <div><div class="card-title">Reset to default settings</div><div class="card-sub">Restores Balanced mode, a 5-tab limit and default options. Website rules, statistics and the log are kept.</div></div>
+            <button class="btn btn-danger" id="reset">Reset settings</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>
