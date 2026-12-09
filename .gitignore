@@ -10,3 +10,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# Release builds are kept in the repo for download
+!releases/*.zip
